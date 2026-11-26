@@ -1,7 +1,15 @@
-<nav>
-  <img src="/logo.png" alt="Logo" style="height: 40px;">
-  <a href="/">Home</a>
-  <a href="/">Explore</a>
-  <a href="/">My Trips</a>
-  <a href="/">Login</a>
-</nav>
+<header class="site-header">
+  <nav class="navbar" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="Travel Planner home">
+      <img src="/logo.png" alt="" />
+      <span>Travel Planner</span>
+    </a>
+
+    <div class="nav-links">
+      <a routerLink="/explore">Explore</a>
+      <a routerLink="/my-trips">My Trips</a>
+    </div>
+
+    <a class="login-link" href="/">Log in</a>
+  </nav>
+</header>

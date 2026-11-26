@@ -1,0 +1,105 @@
+:host {
+  display: block;
+}
+
+.site-header {
+  background: #fffdf8;
+  border-bottom: 1px solid #e8e5dc;
+}
+
+.navbar {
+  width: min(100% - 40px, 1120px);
+  min-height: 70px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #183b36;
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand img {
+  display: block;
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-left: auto;
+}
+
+.nav-links a,
+.login-link {
+  color: #43534f;
+  font-family: Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: #16745e;
+}
+
+.login-link {
+  padding: 10px 16px;
+  border: 1px solid #16745e;
+  border-radius: 999px;
+  color: #12634f;
+  white-space: nowrap;
+}
+
+.login-link:hover,
+.login-link:focus-visible {
+  background: #e8f3ed;
+}
+
+.brand:focus-visible,
+.nav-links a:focus-visible,
+.login-link:focus-visible {
+  outline: 3px solid #e2a84b;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    width: calc(100% - 32px);
+    min-height: 68px;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    padding: 12px 0;
+  }
+
+  .brand {
+    margin-right: auto;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 32px;
+    margin-left: 0;
+    padding-top: 4px;
+  }
+
+  .login-link {
+    padding: 8px 13px;
+  }
+}
