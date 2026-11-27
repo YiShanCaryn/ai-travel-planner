@@ -1,1 +1,13 @@
-<p>my-trips works!</p>
+<h1>My Trips</h1>
+
+@if (planner.savedTrip().length === 0) {
+  <p>You haven’t saved any trips yet.</p>
+} @else {
+  @for (trip of planner.savedTrip(); track $index) {
+    <article>
+      <h2>{{ trip.request.destination }}</h2>
+      <p>{{ trip.request.days }} days · {{ trip.request.budget }} budget</p>
+      <p>{{ trip.plan }}</p>
+    </article>
+  }
+}

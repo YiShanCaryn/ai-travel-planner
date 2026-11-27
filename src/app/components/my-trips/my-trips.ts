@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { TripPlannerService } from '../../services/trip-planner';
 
 @Component({
   imports: [],
@@ -6,4 +7,6 @@ import { Component } from '@angular/core';
   styleUrl: './my-trips.css',
   templateUrl: './my-trips.html',
 })
-export class MyTrips {}
+export class MyTrips {
+  planner = inject(TripPlannerService);
+}

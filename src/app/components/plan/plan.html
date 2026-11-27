@@ -1,0 +1,10 @@
+<h1>Your trip plan</h1>
+
+@if (planner.currentPlan()) {
+  <p>{{ planner.currentPlan() }}</p>
+  <button type="button" (click)="saveMyTrip()">
+    Save to My Trips
+  </button>
+} @else {
+  <p>No plan yet. Start by entering your trip details in Explore.</p>
+}

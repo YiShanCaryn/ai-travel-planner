@@ -1,9 +1,28 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { TripPlannerService } from '../../services/trip-planner';
 
 @Component({
-  imports: [],
+  imports: [FormsModule],
   selector: 'app-explore',
   styleUrl: './explore.css',
   templateUrl: './explore.html',
 })
-export class Explore {}
+export class Explore {
+  private router = inject(Router);
+  private planner = inject(TripPlannerService);
+
+  trip = {
+    destination: '',
+    days: 5,
+    budget: 'moderate',
+    interests: '',
+  };
+
+  submitTrip() {
+    this.planner.createDemoPlan(this.trip);
+    this.router.navigate(['/plan']);
+  }
+
+}

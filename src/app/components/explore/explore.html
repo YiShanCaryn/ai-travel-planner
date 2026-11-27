@@ -1,1 +1,47 @@
-<p>explore works!</p>
+<h1>Plan a trip</h1>
+
+<form #tripForm="ngForm" (ngSubmit)="submitTrip()">
+    <label>
+      Where would you like to go?
+      <input 
+        type="text"
+        name="destination"
+        [(ngModel)]="trip.destination"
+        required
+      />  
+    </label>
+
+    <label>
+      How many days?
+      <input 
+        type="text"
+        name="days"
+        [(ngModel)]="trip.days"
+        min="1"
+        required
+      />  
+    </label>
+
+    <label>
+        Budget
+        <select name="budget" [(ngModel)]="trip.budget" >
+            <option value="low">Low</option>
+            <option value="moderate">Moderate</option>
+            <option value="high">High</option>
+        </select>
+    </label>
+
+    <label>
+        What do you enjoy doing?
+        <textarea
+        name="interests"
+        [(ngModel)]="trip.interests"
+        placeholder="For example: food, museums, hiking"
+        ></textarea>
+    </label>
+    
+    <button type="submit" [disabled]="tripForm.invalid" >
+        Create my plan
+    </button>
+
+</form>
