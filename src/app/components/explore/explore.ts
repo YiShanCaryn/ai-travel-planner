@@ -20,8 +20,8 @@ export class Explore {
     interests: '',
   };
 
-  submitTrip() {
-    this.planner.createDemoPlan(this.trip);
+  async submitTrip() {
+    await this.planner.createPlan(this.trip);
     this.router.navigate(['/plan']);
   }
 

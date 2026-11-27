@@ -12,17 +12,22 @@ const browserDistFolder = join(import.meta.dirname, '../browser');
 const app = express();
 const angularApp = new AngularNodeAppEngine();
 
-/**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
- */
+app.use(express.json());
+
+app.post('/api/plan', (req, res) => {
+  const { destination, days, budget, interests } = req.body;
+
+  if (!destination || !days || !budget) {
+    res.status(400).json({ error: 'Please provide a destination, trip length, and budget.' });
+    return;
+  }
+
+  // Temporary response to check that the app can reach the server.
+  res.json({
+    plan: `Server received your ${days}-day trip to ${destination}. ` +
+      `Budget: ${budget}. Interests: ${interests || 'general sightseeing'}.`,
+  });
+})
 
 /**
  * Serve static files from /browser

@@ -1,4 +1,6 @@
 import { Injectable, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 
 export type TripRequest = {
     destination: string;
@@ -12,18 +14,22 @@ export type TripSaved = {
     plan: string;
 };
 
+
 @Injectable({providedIn: 'root'})
 export class TripPlannerService {
+    constructor(private http: HttpClient) {}
+
     currentRequest = signal<TripRequest | null>(null);
     currentPlan = signal<string | null>(null);
     savedTrip = signal<TripSaved[]>([]);
 
-    createDemoPlan(request: TripRequest) {
+    async createPlan(request: TripRequest) {
         this.currentRequest.set(request);
-        this.currentPlan.set(
-            `Demo itinerary for ${request.destination}: ${request.days} days, ` +
-            `${request.budget} budget. Interests: ${request.interests || 'general sightseeing'}.`
+
+        const result = await firstValueFrom(
+            this.http.post<{ plan: string }>('/api/plan', request)
         );
+        this.currentPlan.set(result.plan);
     }
 
     saveCurrentTrip() {
