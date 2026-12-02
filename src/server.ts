@@ -8,6 +8,9 @@ import express from 'express';
 import { join } from 'node:path';
 import 'dotenv/config';
 
+import { GoogleGenAI } from '@google/genai';
+import { error } from 'node:console';
+
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
@@ -15,7 +18,7 @@ const angularApp = new AngularNodeAppEngine();
 
 app.use(express.json());
 
-app.post('/api/plan', (req, res) => {
+app.post('/api/plan', async (req, res) => {
   const { destination, days, budget, interests } = req.body;
   const provider = process.env['AI_PROVIDER'] || 'mock';
 
@@ -24,19 +27,57 @@ app.post('/api/plan', (req, res) => {
     return;
   }
 
-  if (provider !== 'mock') {
+  if (provider === 'mock') {
+    res.json({
+      plan: `Demo itinerary for ${destination}: ${days} days, ` +
+        `${budget} budget. Interests: ${interests || 'general sightseeing'}.`,
+    });
+    return;
+  }
+
+  if (provider !== 'gemini') {
     res.status(501).json({
       error: `The "${provider}" provider has not been added yet.`,
     });
     return;
   }
 
-  // Temporary response to check that the app can reach the server.
-  res.json({
-    plan: `Demo itinerary for ${destination}: ${days} days, ` +
-      `${budget} budget. Interests: ${interests || 'general sightseeing'}.`,
-  });
-})
+  const apiKey = process.env['AI_API_KEY'];
+  const model = process.env['AI_MODEL'];
+
+  if (!apiKey || !model) {
+    res.status(500).json({
+      error: 'The Gemini API key or model is missing from the server configuration.',
+    });
+    return;
+  }
+
+  try {
+    const ai = new GoogleGenAI({ apiKey });
+    const interaction = await ai.interactions.create({
+      model,
+      input:
+        `Create a practical ${days}-day travel itinerary for ${destination}. ` +
+        `The travel budget is ${budget}. ` +
+        `The traveler's interests are: ${interests || 'general sightseeing'}. ` +
+        `Organize the plan by day. Do not invent confirmed bookings or current prices.`,
+    });
+
+    const plan = interaction.output_text;
+    
+    if (!plan) {
+      res.status(502).json({ error: 'Gemini returned an empty plan. Please try again.' });
+      return;
+    }
+
+    res.json({ plan });
+  } catch (error) {
+    console.error('Gemini plan request failed:', error);
+    res.status(502).json({
+      error: 'Gemini could not create the plan right now. Please try again.',
+    });
+  }
+});
 
 /**
  * Serve static files from /browser
