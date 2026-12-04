@@ -1,10 +1,18 @@
-<h1>Your trip plan</h1>
+<section class="plan-page">
+  <header class="plan-heading">
+    <p class="eyebrow">Made for your trip</p>
+    <h1>Your trip plan</h1>
+  </header>
 
-@if (planner.currentPlan()) {
-  <p>{{ planner.currentPlan() }}</p>
-  <button type="button" (click)="saveMyTrip()">
-    Save to My Trips
-  </button>
-} @else {
-  <p>No plan yet. Start by entering your trip details in Explore.</p>
-}
+  @if (planner.currentPlan()) {
+    <article class="plan-card">
+      <div class="itinerary">{{ planner.currentPlan() }}</div>
+
+      <button type="button" (click)="saveMyTrip()">
+        Save to My Trips
+      </button>
+    </article>
+  } @else {
+    <p>No plan yet. Start by entering your trip details in Explore.</p>
+  }
+</section>

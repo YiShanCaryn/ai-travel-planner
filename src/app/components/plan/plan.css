@@ -1,0 +1,58 @@
+:host {
+  display: block;
+}
+
+.plan-page {
+  width: min(calc(100% - 32px), 760px);
+  margin: 48px auto;
+}
+
+.plan-heading {
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #16745e;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.plan-heading h1 {
+  margin: 0;
+  color: #183b36;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.plan-card {
+  padding: clamp(20px, 5vw, 36px);
+  border: 1px solid #e8e5dc;
+  border-radius: 20px;
+  background: #fffdf8;
+  box-shadow: 0 12px 30px rgb(24 59 54 / 8%);
+}
+
+.itinerary {
+  color: #33443f;
+  font-size: 1rem;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.plan-card button {
+  margin-top: 24px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #16745e;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.plan-card button:hover {
+  background: #105c4a;
+}

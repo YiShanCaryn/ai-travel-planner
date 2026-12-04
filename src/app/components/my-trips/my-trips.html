@@ -1,13 +1,26 @@
-<h1>My Trips</h1>
+<section class="my-trips-page">
+  <h1>My Trips</h1>
 
-@if (planner.savedTrip().length === 0) {
-  <p>You haven’t saved any trips yet.</p>
-} @else {
-  @for (trip of planner.savedTrip(); track $index) {
-    <article>
-      <h2>{{ trip.request.destination }}</h2>
-      <p>{{ trip.request.days }} days · {{ trip.request.budget }} budget</p>
-      <p>{{ trip.plan }}</p>
-    </article>
+  @if (planner.savedTrip().length === 0) {
+    <p>You haven’t saved any trips yet.</p>
+  } @else {
+    <div class="trip-list">
+      @for (trip of planner.savedTrip(); track $index; let i = $index) {
+        <article class="trip-card">
+          <h2>{{ trip.request.destination }}</h2>
+
+          <p>
+            {{ trip.request.days }} days ·
+            {{ trip.request.budget }} budget
+          </p>
+
+          <p>
+            Interests: {{ trip.request.interests || 'General sightseeing' }}
+          </p>
+
+          <a [routerLink]="['/my-trips', i + 1]">View details</a>
+        </article>
+      }
+    </div>
   }
-}
+</section>

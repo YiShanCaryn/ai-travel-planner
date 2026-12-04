@@ -1,0 +1,32 @@
+<section class="trip-detail-page">
+  <a class="back-link" routerLink="/my-trips">← Back to My Trips</a>
+
+  @if (trip; as savedTrip) {
+    <article class="trip-detail-card">
+      <p class="eyebrow">Saved trip</p>
+      <h1>{{ savedTrip.request.destination }}</h1>
+
+      <div class="trip-summary">
+        <span>{{ savedTrip.request.days }} days</span>
+        <span class="summary-divider" aria-hidden="true">·</span>
+        <span>{{ savedTrip.request.budget }} budget</span>
+      </div>
+
+      <p class="trip-interests">
+        <strong>Interests:</strong>
+        {{ savedTrip.request.interests || 'General sightseeing' }}
+      </p>
+
+      <section class="itinerary-section" aria-labelledby="itinerary-heading">
+        <h2 id="itinerary-heading">Your itinerary</h2>
+        <div class="itinerary">{{ savedTrip.plan }}</div>
+      </section>
+    </article>
+  } @else {
+    <div class="not-found-card">
+      <h1>Trip not found</h1>
+      <p>It may no longer be in your saved trips.</p>
+      <a routerLink="/my-trips">Back to My Trips</a>
+    </div>
+  }
+</section>

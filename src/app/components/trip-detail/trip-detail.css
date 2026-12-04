@@ -1,0 +1,112 @@
+:host {
+  display: block;
+}
+
+.trip-detail-page {
+  width: min(calc(100% - 32px), 820px);
+  margin: 36px auto 80px;
+}
+
+.back-link,
+.not-found-card a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #12634f;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back-link {
+  margin-bottom: 18px;
+}
+
+.back-link:hover,
+.not-found-card a:hover {
+  color: #0c4d3d;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.back-link:focus-visible,
+.not-found-card a:focus-visible {
+  outline: 3px solid #e2a84b;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.trip-detail-card,
+.not-found-card {
+  padding: clamp(22px, 5vw, 42px);
+  border: 1px solid #e8e5dc;
+  border-radius: 22px;
+  background: #fffdf8;
+  box-shadow: 0 12px 30px rgb(24 59 54 / 8%);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #16745e;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.trip-detail-card h1,
+.not-found-card h1 {
+  margin: 0;
+  color: #183b36;
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.trip-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  color: #53615c;
+  font-weight: 600;
+}
+
+.summary-divider {
+  color: #c39a54;
+}
+
+.trip-interests {
+  margin: 14px 0 0;
+  color: #53615c;
+  line-height: 1.7;
+}
+
+.trip-interests strong {
+  color: #33443f;
+}
+
+.itinerary-section {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid #e8e5dc;
+}
+
+.itinerary-section h2 {
+  margin: 0 0 14px;
+  color: #183b36;
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+}
+
+.itinerary {
+  color: #33443f;
+  font-size: 1rem;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.not-found-card p {
+  color: #53615c;
+  line-height: 1.7;
+}

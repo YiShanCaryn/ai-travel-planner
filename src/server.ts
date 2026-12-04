@@ -9,7 +9,6 @@ import { join } from 'node:path';
 import 'dotenv/config';
 
 import { GoogleGenAI } from '@google/genai';
-import { error } from 'node:console';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
@@ -60,7 +59,11 @@ app.post('/api/plan', async (req, res) => {
         `Create a practical ${days}-day travel itinerary for ${destination}. ` +
         `The travel budget is ${budget}. ` +
         `The traveler's interests are: ${interests || 'general sightseeing'}. ` +
-        `Organize the plan by day. Do not invent confirmed bookings or current prices.`,
+        `Organize the plan by day. Do not invent confirmed bookings or current prices.
+        Format as plain text with a heading for each day. 
+        Under each day, show Morning, Afternoon, and Evening on separate lines. 
+        Leave a blank line between days, and do not use Markdown symbols.`,
+        
     });
 
     const plan = interaction.output_text;
