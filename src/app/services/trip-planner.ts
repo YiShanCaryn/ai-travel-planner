@@ -43,6 +43,7 @@ export class TripPlannerService {
 
     async createPlan(request: TripRequest) {
         this.currentRequest.set(request);
+        this.currentPlan.set(null);
 
         const result = await firstValueFrom(
             this.http.post<{ plan: string }>('/api/plan', request)

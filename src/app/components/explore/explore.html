@@ -40,8 +40,12 @@
         ></textarea>
     </label>
     
-    <button type="submit" [disabled]="tripForm.invalid" >
-        Create my plan
+    <button type="submit" [disabled]="tripForm.invalid || isLoading()">
+      {{ isLoading() ? 'Creating your plan…' : 'Create my plan' }}
     </button>
+
+    @if (errorMessage()) {
+      <p class="form-error" role="alert">{{ errorMessage() }}</p>
+    }
 
 </form>
