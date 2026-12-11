@@ -1,6 +1,6 @@
 <h1>Plan a trip</h1>
 
-<form #tripForm="ngForm" (ngSubmit)="submitTrip()">
+<form id="trip-form" #tripForm="ngForm" (ngSubmit)="submitTrip()">
     <label>
       Where would you like to go?
       <input 
@@ -49,3 +49,83 @@
     }
 
 </form>
+
+<section class="suggestions">
+  <h2>Need some inspiration?</h2>
+  <p>Choose a destination and start planning.</p>
+
+  <div class="suggestion-cards">
+    <article class="suggestion-card">
+      <img src="/images/kyoto.jpg" alt="kyoto" />
+      <h3>Kyoto, Japan</h3>
+      <p>Temples, peaceful gardens, and great food.</p>
+      <button type="button" (click)="chooseDestination('Kyoto, Japan')">
+        Plan this trip
+      </button>
+    </article>
+
+    <article class="suggestion-card">
+      <img src="/images/lisbon.jpg" alt="lisbon" />
+      <h3>Lisbon, Portugal</h3>
+      <p>Colorful streets, ocean views, and local pastries.</p>
+      <button type="button" (click)="chooseDestination('Lisbon, Portugal')">
+        Plan this trip
+      </button>
+    </article>
+
+    <article class="suggestion-card">
+      <img src="/images/bali.jpg" alt="bali" />
+      <h3>Bali, Indonesia</h3>
+      <p>Rice terraces, temples, volcanic scenery, and beaches make Bali a mix of nature, culture, and relaxation.</p>
+      <button type="button" (click)="chooseDestination('Bali, Indonesia')">
+        Plan this trip
+      </button>
+    </article>
+
+    <article class="suggestion-card">
+      <img src="/images/london.jpg" alt="london" />
+      <h3>London, England</h3>
+      <p>Explore historic landmarks, world-class museums, theatre, and lively neighborhoods.</p>
+      <button type="button" (click)="chooseDestination('London, England')">
+        Plan this trip
+      </button>
+    </article>
+
+    <article class="suggestion-card">
+      <img src="/images/dubai.jpg" alt="dubai" />
+      <h3>Dubai, UAE</h3>
+      <p>See striking modern architecture, visit desert landscapes, and enjoy its many dining options.</p>
+      <button type="button" (click)="chooseDestination('Dubai, UAE')">
+        Plan this trip
+      </button>
+    </article>
+
+    <article class="suggestion-card">
+      <img src="/images/hanoi.jpg" alt="honai" />
+      <h3>Hanoi, Vietnam</h3>
+      <p>Wander the Old Quarter, try local street food, and visit lakes and historic sites.</p>
+      <button type="button" (click)="chooseDestination('Hanoi, Vietnam')">
+        Plan this trip
+      </button>
+    </article>
+
+    <article class="suggestion-card">
+      <img src="/images/paris.jpg" alt="paris" />
+      <h3>Paris, France</h3>
+      <p>Discover famous museums, beautiful architecture, cafés, and walks along the Seine.</p>
+      <button type="button" (click)="chooseDestination('Paris, France')">
+        Plan this trip
+      </button>
+    </article>
+
+    <article class="suggestion-card">
+      <img src="/images/rome.jpg" alt="rome" />
+      <h3>Rome, Italy</h3>
+      <p>Explore ancient landmarks, lively piazzas, and delicious Italian food</p>
+      <button type="button" (click)="chooseDestination('Rome, Italy')">
+        Plan this trip
+      </button>
+    </article>
+
+  </div>
+</section>

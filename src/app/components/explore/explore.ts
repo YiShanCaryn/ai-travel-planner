@@ -47,4 +47,13 @@ export class Explore {
     }
   }
 
+  chooseDestination(destination: string) {
+    this.trip.destination = destination;
+
+    document.getElementById('trip-form')?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
+  }
+
 }

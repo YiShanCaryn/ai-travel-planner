@@ -106,3 +106,54 @@ button:disabled {
     width: 100%;
   }
 }
+
+.suggestions {
+  width: min(calc(100% - 32px), 960px);
+  margin: 64px auto;
+}
+
+.suggestions h2,
+.suggestion-card h3 {
+  color: #183b36;
+  font-family: Georgia, serif;
+}
+
+.suggestion-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.suggestion-card {
+  padding: 16px;
+  border: 1px solid #e8e5dc;
+  border-radius: 20px;
+  background: #fffdf8;
+  box-shadow: 0 12px 30px rgb(24 59 54 / 8%);
+  display: flex;
+  flex-direction: column;
+}
+
+.suggestion-card button {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.suggestion-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  object-fit: cover;
+}
+@media (max-width: 800px) {
+  .suggestion-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .suggestion-cards {
+    grid-template-columns: 1fr;
+  }
+}
