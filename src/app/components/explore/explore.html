@@ -14,10 +14,11 @@
     <label>
       How many days?
       <input 
-        type="text"
+        type="number"
         name="days"
         [(ngModel)]="trip.days"
         min="1"
+        step="1"
         required
       />  
     </label>

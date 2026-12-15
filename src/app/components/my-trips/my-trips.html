@@ -14,7 +14,7 @@
             <button
               type="button"
               class="remove-trip"
-              (click)="planner.removeTrip(i)"
+              (click)="confirmRemove(i, trip.request.destination)"
               [attr.aria-label]="'Remove ' + trip.request.destination + ' trip'"
               title="Remove trip"
             >
