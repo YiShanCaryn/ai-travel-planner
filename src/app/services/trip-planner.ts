@@ -64,4 +64,16 @@ export class TripPlannerService {
             localStorage.setItem('savedTrip', JSON.stringify(trips));
         }
     }
+
+    removeTrip(index: number) {
+        const updatedTrips = this.savedTrip().filter(
+            (_, tripIndex) => tripIndex !== index
+        );
+
+        this.savedTrip.set(updatedTrips);
+
+        if (isPlatformBrowser(this.platformId)) {
+            localStorage.setItem('savedTrip', JSON.stringify(updatedTrips));
+        }
+    }
 }

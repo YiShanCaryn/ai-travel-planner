@@ -25,7 +25,7 @@
 
 .trip-list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(min(100%, 280px), 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -78,6 +78,38 @@
   outline-offset: 3px;
 }
 
+.trip-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.trip-card-header h2 {
+  min-width: 0;
+}
+
+.trip-card .remove-trip {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  font-size: 1.2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #a33131;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.trip-card .remove-trip:hover {
+  background: #a33131;
+  color: white;
+}
+
 @media (max-width: 600px) {
   .my-trips-page {
     margin-top: 32px;
@@ -85,5 +117,17 @@
 
   .trip-card {
     padding: 20px;
+  }
+}
+
+@media (max-width: 800px) {
+  .trip-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .trip-list {
+    grid-template-columns: 1fr;
   }
 }

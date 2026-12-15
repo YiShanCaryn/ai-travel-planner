@@ -7,7 +7,20 @@
     <div class="trip-list">
       @for (trip of planner.savedTrip(); track $index; let i = $index) {
         <article class="trip-card">
-          <h2>{{ trip.request.destination }}</h2>
+
+          <div class="trip-card-header">
+            <h2>{{ trip.request.destination }}</h2>
+
+            <button
+              type="button"
+              class="remove-trip"
+              (click)="planner.removeTrip(i)"
+              [attr.aria-label]="'Remove ' + trip.request.destination + ' trip'"
+              title="Remove trip"
+            >
+              ×
+            </button>
+          </div>
 
           <p>
             {{ trip.request.days }} days ·
@@ -19,6 +32,7 @@
           </p>
 
           <a [routerLink]="['/my-trips', i + 1]">View details</a>
+
         </article>
       }
     </div>
