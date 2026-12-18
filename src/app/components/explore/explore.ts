@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { TripPlannerService } from '../../services/trip-planner';
 
 @Component({
@@ -10,16 +10,17 @@ import { TripPlannerService } from '../../services/trip-planner';
   styleUrl: './explore.css',
   templateUrl: './explore.html',
 })
-export class Explore {
+export class Explore implements OnInit {
+  private route = inject(ActivatedRoute);
   private router = inject(Router);
   private planner = inject(TripPlannerService);
 
   destinations = [
     {
-      name: 'Kyoto, Japan',
-      description: 'Temples, peaceful gardens, and great food.',
-      image: '/images/kyoto.jpg',
-      alt: 'Traditional streets in Kyoto',
+      name: 'Marrakech, Morocco',
+      description: 'Discover colorful markets, historic palaces, and peaceful gardens.',
+      image: '/images/marrakech.jpg',
+      alt: 'Colorful market in Marrakech',
     },
     {
       name: 'Lisbon, Portugal',
@@ -28,10 +29,10 @@ export class Explore {
       alt: 'Colorful buildings in Lisbon',
     },
     {
-      name: 'Bali, Indonesia',
-      description: 'Rice terraces, temples, volcanic scenery, and beaches.',
-      image: '/images/bali.jpg',
-      alt: 'Green rice terraces in Bali',
+      name: 'New York City, USA',
+      description: 'Visit famous museums, explore lively neighborhoods, and enjoy the city skyline.',
+      image: '/images/new-york.jpg',
+      alt: 'New York City skyline',
     },
     {
       name: 'London, England',
@@ -52,10 +53,10 @@ export class Explore {
       alt: 'A street in Hanoi',
     },
     {
-      name: 'Paris, France',
-      description: 'Museums, beautiful architecture, cafés, and walks along the Seine.',
-      image: '/images/paris.jpg',
-      alt: 'A street in Paris',
+      name: 'Singapore',
+      description: 'Explore gardens, waterfront views, lively heritage districts, and local food.',
+      image: '/images/singapore.jpg',
+      alt: 'Gardens and modern skyline in Singapore',
     },
     {
       name: 'Rome, Italy',
@@ -105,6 +106,15 @@ export class Explore {
       behavior: 'smooth',
       block: 'start',
     });
+  }
+
+  ngOnInit() {
+    const destination =
+      this.route.snapshot.queryParamMap.get('destination');
+
+    if (destination) {
+      this.trip.destination = destination;
+    }
   }
 
 }

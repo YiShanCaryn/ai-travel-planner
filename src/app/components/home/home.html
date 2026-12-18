@@ -16,25 +16,60 @@
   />
 </section>
 
+<section class="featured-destinations">
+  <p class="eyebrow">A little inspiration</p>
+  <h2>Where would you like to go?</h2>
+  <p>Pick a place to explore, then tell us what kind of trip you want.</p>
+
+  <div class="featured-grid">
+    <article class="featured-card">
+      <img src="/images/kyoto.jpg" alt="Traditional streets in Kyoto" />
+      <div class="featured-card-content">
+        <h3>Kyoto, Japan</h3>
+        <p>Peaceful gardens, historic temples, and memorable food.</p>
+        <a routerLink="/explore" [queryParams]="{ destination: 'Kyoto, Japan' }">Explore this trip</a>
+      </div>
+    </article>
+
+    <article class="featured-card">
+      <img src="/images/bali.jpg" alt="Green rice terraces in Bali" />
+      <div class="featured-card-content">
+        <h3>Bali, Indonesia</h3>
+        <p>Temples, green landscapes, volcanoes, and beaches.</p>
+        <a routerLink="/explore" [queryParams]="{ destination: 'Bali, Indonesia' }">Explore this trip</a>
+      </div>
+    </article>
+
+    <article class="featured-card">
+      <img src="/images/paris.jpg" alt="A street in Paris" />
+      <div class="featured-card-content">
+        <h3>Paris, France</h3>
+        <p>Beautiful architecture, museums, cafés, and river walks.</p>
+        <a routerLink="/explore" [queryParams]="{ destination: 'Paris, France' }">Explore this trip</a>
+      </div>
+    </article>
+  </div>
+</section>
+
 <section class="how-it-works">
   <p class="eyebrow">A simple way to plan</p>
   <h2>From trip idea to itinerary</h2>
 
   <div class="home-steps">
     <article class="step-card">
-      <span>01</span>
+      <span>Step 1</span>
       <h3>Share your idea</h3>
       <p>Choose a destination, trip length, budget, and interests.</p>
     </article>
 
     <article class="step-card">
-      <span>02</span>
+      <span>Step 2</span>
       <h3>Get your plan</h3>
       <p>Get an itinerary shaped around the details you shared.</p>
     </article>
 
     <article class="step-card">
-      <span>03</span>
+      <span>Step 3</span>
       <h3>Save it for later</h3>
       <p>Keep plans you like in My Trips and view them again anytime.</p>
     </article>
