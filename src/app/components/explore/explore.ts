@@ -14,6 +14,57 @@ export class Explore {
   private router = inject(Router);
   private planner = inject(TripPlannerService);
 
+  destinations = [
+    {
+      name: 'Kyoto, Japan',
+      description: 'Temples, peaceful gardens, and great food.',
+      image: '/images/kyoto.jpg',
+      alt: 'Traditional streets in Kyoto',
+    },
+    {
+      name: 'Lisbon, Portugal',
+      description: 'Colorful streets, ocean views, and local pastries.',
+      image: '/images/lisbon.jpg',
+      alt: 'Colorful buildings in Lisbon',
+    },
+    {
+      name: 'Bali, Indonesia',
+      description: 'Rice terraces, temples, volcanic scenery, and beaches.',
+      image: '/images/bali.jpg',
+      alt: 'Green rice terraces in Bali',
+    },
+    {
+      name: 'London, England',
+      description: 'Historic landmarks, museums, theatre, and lively neighborhoods.',
+      image: '/images/london.jpg',
+      alt: 'A landmark in London',
+    },
+    {
+      name: 'Dubai, UAE',
+      description: 'Modern architecture, desert landscapes, and dining.',
+      image: '/images/dubai.jpg',
+      alt: 'Dubai skyline',
+    },
+    {
+      name: 'Hanoi, Vietnam',
+      description: 'Explore the Old Quarter, local food, lakes, and historic sites.',
+      image: '/images/hanoi.jpg',
+      alt: 'A street in Hanoi',
+    },
+    {
+      name: 'Paris, France',
+      description: 'Museums, beautiful architecture, cafés, and walks along the Seine.',
+      image: '/images/paris.jpg',
+      alt: 'A street in Paris',
+    },
+    {
+      name: 'Rome, Italy',
+      description: 'Ancient landmarks, lively piazzas, and delicious Italian food.',
+      image: '/images/rome.jpg',
+      alt: 'An ancient landmark in Rome',
+    },
+  ];
+
   trip = {
     destination: '',
     days: 5,
